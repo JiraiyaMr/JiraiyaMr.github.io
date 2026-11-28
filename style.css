@@ -10,3 +10,10 @@
 /* Contact icons */
 .profile-links,.contact-links{align-items:center;gap:8px 10px}.social-icon{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex:0 0 44px;border-radius:6px;color:var(--blue)}.social-icon svg{display:block;width:32px;height:32px}.social-icon:hover{background:var(--soft);text-decoration:none}.social-icon:focus-visible{outline:3px solid #357eae;outline-offset:2px}
 .cv-page .project{display:block}
+
+/* Quadrotor research: recorded simulation next to the research narrative. */
+.research-showcase{display:grid;grid-template-columns:minmax(0,0.95fr) minmax(0,1.05fr);gap:24px;align-items:start;margin:16px 0 12px}
+.research-demo{margin:0;min-width:0}.research-demo>a{display:block;border-radius:8px}.research-demo img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#f6f9fc}.research-demo figcaption{font-size:13px;color:var(--muted);line-height:1.6;margin-top:8px}.research-result{font-size:14px!important;line-height:1.75}.research-result strong{font-weight:650}.research-copy{min-width:0}.cv-page .research-result{font-size:15px!important}
+@media(min-width:721px) and (max-width:1100px){.research-showcase{grid-template-columns:1fr}.research-demo{max-width:520px}}
+@media(max-width:720px){.research-showcase{grid-template-columns:1fr;gap:16px}.research-demo{max-width:100%}}
+@media print{.research-demo{display:none!important}.research-showcase{display:block}}
