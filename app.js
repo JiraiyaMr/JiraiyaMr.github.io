@@ -1,4 +1,20 @@
 const menu=document.querySelector('.menu-button');
+const trackingImage=document.querySelector('[data-tracking-animation]');
+const trackingToggle=document.querySelector('[data-tracking-toggle]');
+if(trackingImage&&trackingToggle){
+  const stillSource=document.querySelector('[data-tracking-picture] source');
+  const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
+  let paused=motionPreference.matches;
+  const updateTracking=()=>{
+    stillSource.media=paused?'all':'not all';
+    trackingImage.src=paused?'assets/resilient-tracking-poster.png':'assets/resilient-tracking.gif';
+    trackingToggle.textContent=paused?'Play animation':'Pause animation';
+    trackingToggle.setAttribute('aria-pressed',String(paused));
+  };
+  trackingToggle.addEventListener('click',()=>{paused=!paused;updateTracking();});
+  motionPreference.addEventListener('change',event=>{paused=event.matches;updateTracking();});
+  updateTracking();
+}
 const nav=document.querySelector('.nav');
 menu?.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});
 document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu?.setAttribute('aria-expanded','false');}));
